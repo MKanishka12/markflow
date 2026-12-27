@@ -1,0 +1,5 @@
+*
+!.gitignore
+!cat.py
+!logo.png
+!requirements-deploy.txt
