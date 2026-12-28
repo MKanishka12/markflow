@@ -60,7 +60,7 @@ main{flex:1;min-width:0;margin:0;max-width:none;padding:24px}section{display:non
 <label class="drop">📸 <b>Select booklet front page photos</b><br>You can select many at once
 <input id="files" type="file" accept="image/jpeg,image/png" multiple hidden></label>
 <div class="bar"><span id="bar"></span></div><div id="status"></div><div id="cards"></div>
-</section><section id="rec"><h2>Records</h2><input id="find" placeholder="Search register no, roll no or name">
+</section><section id="rec"><h2>Records</h2><input id="srch" placeholder="Search register no, roll no or name">
 <div class="panel"><table><thead><tr><th>Register No<th>Roll No<th>Name<th>Subject<th>Total</thead><tbody id="body"></tbody></table></div><button type="button" id="wipe">Clear all records</button>
 <form id="out" method="post" action="/export"><input type="hidden" name="data">
 <button name="kind" value="docx">Word</button><button name="kind" value="pdf">PDF</button><button name="kind" value="xlsx">Excel</button></form></section></main>
@@ -88,11 +88,11 @@ const got=rows.filter(r=>r.total_marks!==''&&!isNaN(r.total_marks)),marks=got.ma
 const pass=got.filter(r=>Number(r.total_marks)>=(Number(r.max_marks)||50)/2).length;
 stats.innerHTML=[['Sheets scanned',rows.length],['Average mark',got.length?(marks.reduce((a,b)=>a+b,0)/got.length).toFixed(1):0],['Passed',pass],['Failed',got.length-pass]].map(x=>'<div class="stat">'+x[0]+'<b>'+x[1]+'</b></div>').join('');
 chart.innerHTML=[['0-24',0,25],['25-34',25,35],['35-44',35,45],['45+',45,1e9]].map(([n,a,b])=>{const k=marks.filter(m=>m>=a&&m<b).length;return '<div class="row"><span>'+n+'</span><i style="width:'+(marks.length?k/marks.length*60:0)+'%"></i>'+k+'</div>'}).join('');
-body.replaceChildren(...rows.filter(r=>(r.register_number+' '+r.roll_number+' '+r.student_name).toLowerCase().includes(find.value.toLowerCase())).map(r=>{const tr=document.createElement('tr');
+body.replaceChildren(...rows.filter(r=>(r.register_number+' '+r.roll_number+' '+r.student_name).toLowerCase().includes(srch.value.toLowerCase())).map(r=>{const tr=document.createElement('tr');
 for(const k of ['register_number','roll_number','student_name','subject_code','total_marks'])tr.insertCell().textContent=r[k];return tr}))}
 function show(v){for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id==v);for(const a of document.querySelectorAll('nav a[data-v]'))a.classList.toggle('on',a.dataset.v==v)}
 for(const a of document.querySelectorAll('nav a[data-v]'))a.onclick=()=>show(a.dataset.v);
-find.oninput=update;exam.onchange=update;
+srch.oninput=update;exam.onchange=update;
 wipe.onclick=()=>{if(confirm('Delete all records from this browser?')){cards.replaceChildren();update()}};
 bye.onclick=e=>{if(!confirm('Logout? Records in this browser will be cleared.'))e.preventDefault();else localStorage.removeItem('mf')};
 const old=JSON.parse(localStorage.getItem('mf')||'{}');exam.value=old.exam||'';for(const r of old.rows||[])card(r,r.file);ready=true;update();show('dash');
