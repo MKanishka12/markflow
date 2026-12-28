@@ -11,6 +11,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table
 
 load_dotenv(Path(__file__).with_name(".env"))
 app = Flask(__name__)
+LOGO = str(Path(__file__).with_name("logo.png"))
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 TITLE = "Kings College of Engineering - Answer Sheet Marks"
 FIELDS = ["register_number", "roll_number", "student_name", "department", "year", "semester", "section",
@@ -94,7 +95,9 @@ def download():
     kind, out = request.form["kind"], io.BytesIO()
     if kind == "docx":
         doc = Document()
-        doc.add_heading(TITLE, 1)
+        from docx.shared import Inches
+        doc.add_picture(LOGO, width=Inches(4.5))
+        doc.paragraphs[-1].alignment = 1
         for rows in (details, marks):
             table = doc.add_table(rows=0, cols=2, style="Table Grid")
             for row in rows:
@@ -104,15 +107,24 @@ def download():
         doc.save(out)
     elif kind == "xlsx":
         wb = Workbook()
-        for row in [[TITLE], []] + details + [[]] + marks:
+        from openpyxl.drawing.image import Image as XLImage
+        pic = XLImage(LOGO)
+        pic.width, pic.height = 380, pic.height * 380 / pic.width
+        wb.active.add_image(pic, "A1")
+        wb.active.append([""])
+        wb.active.row_dimensions[1].height = pic.height * 0.78
+        for row in [[]] + details + [[]] + marks:
             wb.active.append(row)
         wb.active.column_dimensions["A"].width = 22
         wb.active.column_dimensions["B"].width = 36
         wb.save(out)
     else:
         grid = [("GRID", (0, 0), (-1, -1), 0.5, "grey")]
+        from reportlab.platypus import Image as Logo
+        from reportlab.lib.utils import ImageReader
+        w, h = ImageReader(LOGO).getSize()
         SimpleDocTemplate(out).build([
-            Paragraph(TITLE, getSampleStyleSheet()["Title"]),
+            Logo(LOGO, 300, 300 * h / w),
             Table(details, style=grid), Spacer(1, 16), Table(marks, style=grid)])
         kind = "pdf"
     out.seek(0)
