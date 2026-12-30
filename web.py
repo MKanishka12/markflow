@@ -158,9 +158,6 @@ REGISTER = LOGIN.replace("Staff login", "Create staff account").replace("<button
     '<input name="code" type="password" placeholder="College code" required>'
     '<input name="code" type="password" placeholder="College code" required>'
     '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
     '<button>Register</button><p><a href="/login">Already registered? Login</a></p></form>')
 REGISTER = REGISTER.replace('placeholder="Username or email"', 'placeholder="Username"')
 LOGIN = LOGIN.replace("<button>Login</button></form>",
@@ -362,6 +359,14 @@ def register():
         f = request.form
         user, name, email = f["user"].strip().lower(), f["name"].strip(), f["email"].strip().lower()
         if not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
             error = "Wrong college code."
         elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
             error = "Wrong college code."
