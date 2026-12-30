@@ -155,9 +155,6 @@ REGISTER = LOGIN.replace("Staff login", "Create staff account").replace("<button
     '<input name="again" type="password" placeholder="Type password again" required>'
     '<input name="name" placeholder="Your name (shown on dashboard)" required>'
     '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
     '<button>Register</button><p><a href="/login">Already registered? Login</a></p></form>')
 REGISTER = REGISTER.replace('placeholder="Username or email"', 'placeholder="Username"')
 LOGIN = LOGIN.replace("<button>Login</button></form>",
@@ -333,7 +330,7 @@ def query(sql, args=(), many=False):
 def sign_in(username, name):
     session.clear()
     session.update(ok=True, user=username, name=name)
-    return redirect("/")
+    return redirect('/admin' if is_admin() else "/")
 
 
 @app.route("/login", methods=["GET", "POST"])
