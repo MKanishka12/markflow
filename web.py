@@ -535,7 +535,7 @@ def removed_staff():   # a deleted account is logged out at once
 
 
 ADMIN = STYLE + """<header><h1>MarkFlow Admin</h1><a class="b" href="/">Back to dashboard</a></header><main>
-<h2>Staff accounts ({{ rows|length }})</h2>{% for u, n, e in rows %}<div class="card"><b>{{ n }}</b><span>{{ u }}</span><span>{{ e }}</span>
+<h2>Staff accounts ({{ rows|length }})</h2>{% for u, n, e in rows %}<div class="card"><b>{{ n }}</b><span>{{ u }}</span><span style="overflow-wrap:anywhere">{{ e }}</span>
 {% if u != session['user'] %}<form method="post" onsubmit="return confirm('Delete this account?')"><input type="hidden" name="user" value="{{ u }}"><button>Delete</button></form>
 {% else %}<span>Admin (you)</span>{% endif %}</div>{% endfor %}</main>"""
 
