@@ -155,6 +155,25 @@ REGISTER = LOGIN.replace("Staff login", "Create staff account").replace("<button
     '<input name="again" type="password" placeholder="Type password again" required>'
     '<input name="name" placeholder="Your name (shown on dashboard)" required>'
     '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
+    '<input name="code" type="password" placeholder="College code" required>'
     '<button>Register</button><p><a href="/login">Already registered? Login</a></p></form>')
 REGISTER = REGISTER.replace('placeholder="Username or email"', 'placeholder="Username"')
 LOGIN = LOGIN.replace("<button>Login</button></form>",
@@ -377,6 +396,38 @@ def register():
             error = "Wrong college code."
         elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
             error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
+        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
+            error = "Wrong college code."
         elif not name or len(user) < 3 or "@" in user or "@" not in email:
             error = "Enter name, a username of 3+ letters (no @) and a correct email."
         elif len(f["password"]) < 8 or f["password"] != f["again"]:
@@ -549,6 +600,179 @@ def admin():
             query("DELETE FROM staff_accounts WHERE username=?", (request.form["user"],))
         return redirect("/admin")
     return render_template_string(ADMIN, rows=query("SELECT username, name, email FROM staff_accounts ORDER BY name", many=True))
+
+
+# Wow features: live scanner, celebration, WhatsApp share
+PAGE += """<style>#live{position:fixed;inset:0;z-index:20;background:#12040ae8;display:none;place-content:center;justify-items:center;gap:14px;color:#fff;padding:16px;text-align:center}
+#live.on{display:grid}.frame{position:relative;border:3px solid #ff5c8a;border-radius:14px;overflow:hidden;box-shadow:0 0 50px #ff2e6388}
+.frame img{display:block;max-height:55vh;max-width:86vw}.frame:after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:#ff2e63;box-shadow:0 0 30px 14px #ff2e6399;animation:laser 1.6s ease-in-out infinite alternate}
+@keyframes laser{to{top:calc(100% - 5px)}}#found{font:700 20px monospace;color:#7dffb0;min-height:84px;white-space:pre-line}
+.bit{position:fixed;top:-12px;width:9px;height:15px;z-index:30;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}</style>
+<div id="live"><h2>AI is reading the booklet</h2><div class="frame"><img id="liveimg" alt="Booklet being scanned"></div><div id="liveno"></div><div id="found"></div></div><script>
+(()=>{let list=[],timer,made=0;const note=document.getElementById('status'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const party=()=>{if(calm)return;for(let i=0;i<90;i++){const b=document.createElement('i');b.className='bit';b.style.cssText='left:'+Math.random()*100+'vw;background:'+['#ff2e63','#ffd166','#7dffb0','#8ecbff'][i%4]+';animation-delay:'+Math.random()*.6+'s';document.body.append(b);setTimeout(()=>b.remove(),3400)}};
+files.addEventListener('change',()=>{list=[...files.files];if(!list.length)return;made=0;found.textContent='';live.classList.add('on')});
+new MutationObserver(()=>{const m=note.textContent.match(/^Reading (\\d+) of (\\d+)/);if(m&&list[m[1]-1]){liveimg.src=URL.createObjectURL(list[m[1]-1]);liveno.textContent='Booklet '+m[1]+' of '+m[2]}}).observe(note,{childList:true,characterData:true,subtree:true});
+new MutationObserver(ch=>{for(const x of ch)for(const c of x.addedNodes){if(!list.length)return;made++;const v=k=>c.querySelector('[data-k='+k+']').value||'-';
+const text='Roll No : '+v('roll_number')+'\\nSubject : '+v('subject_code')+'\\nTotal   : '+v('total_marks');let i=0;clearInterval(timer);timer=setInterval(()=>{found.textContent=text.slice(0,++i);if(i>=text.length)clearInterval(timer)},22)}}).observe(cards,{childList:true});
+new MutationObserver(()=>{if(!document.body.classList.contains('busy')&&live.classList.contains('on'))setTimeout(()=>{live.classList.remove('on');list=[];if(made)party()},1500)}).observe(document.body,{attributes:true,attributeFilter:['class']});
+const wa=document.createElement('button');wa.type='button';wa.textContent='Share on WhatsApp';copy.after(wa);
+wa.onclick=()=>{const t=[...stats.querySelectorAll('.stat')].map(x=>x.firstChild.textContent+': '+x.querySelector('b').textContent).join('\\n');window.open('https://wa.me/?text='+encodeURIComponent('MarkFlow - '+(exam.value||'Test')+'\\n'+t),'_blank')}})();
+</script>"""
+
+
+# Version two: new landing page, camera, question analysis, report card, timer, Tamil voice
+WELCOME = r"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MarkFlow</title>
+<link rel="icon" href="/brand/icon.jpg"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,500&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;background:#fffaf7;color:#2b0d1b}nav,section,footer{max-width:1100px;margin:auto;padding:18px 22px}
+nav{display:flex;align-items:center;gap:10px;font:700 24px Fraunces,serif}nav img{width:44px;height:44px;border-radius:12px;object-fit:cover}
+a.btn{background:#7d1f45;color:#fff;text-decoration:none;padding:13px 24px;border-radius:40px;font:700 15px 'DM Sans';display:inline-block;transition:.2s}a.btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px #7d1f4555}nav a.btn{margin-left:auto}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:40px;align-items:center;padding-top:40px;padding-bottom:50px}
+h1{font:700 clamp(40px,6vw,68px)/1.05 Fraunces,serif;margin:0 0 16px}h1 em{color:#c8173f;font-weight:500}#quote{min-height:52px;font:italic 500 19px Fraunces,serif;color:#7d1f45;transition:opacity .4s}
+.stage{background:linear-gradient(140deg,#2b0d1b,#7d1f45);border-radius:28px;height:380px;position:relative;overflow:hidden;box-shadow:0 30px 60px #7d1f4540}
+.paper,.sheet{position:absolute;background:#fff;border-radius:12px;padding:16px;font:700 14px monospace;width:210px}.paper{left:7%;top:38px;transform:rotate(-6deg)}
+.paper b{display:block;color:#c8173f;font:italic 700 24px 'Segoe Print',cursive}.paper:after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#ff2e63;box-shadow:0 0 20px 9px #ff2e6370;animation:scan 4s infinite}
+.sheet{right:7%;bottom:34px;transform:rotate(4deg)}.sheet div{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:7px 0;opacity:0;animation:row 4s infinite}
+.sheet div:nth-child(3){animation-delay:.4s}.sheet div:nth-child(4){animation-delay:.8s}@keyframes scan{55%,100%{top:100%}}@keyframes row{0%,25%{opacity:0;transform:translate(-40px,-30px)}45%,92%{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.grid div{background:#fff;border:1px solid #f0d5dc;border-radius:18px;padding:20px;transition:.25s}
+.grid div:hover{background:#7d1f45;color:#fff;transform:translateY(-6px)}.grid b{display:block;font:700 20px Fraunces,serif;margin-bottom:6px}footer{text-align:center;color:#7d1f45;padding-top:40px}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;opacity:1}}</style>
+<nav><img src="/brand/icon.jpg" alt="">MarkFlow<a class="btn" href="/login">Staff login</a></nav>
+<section class="hero"><div><h1>Correct once.<br><em>Never type twice.</em></h1><p id="quote">AI reads it. You approve it.</p><a class="btn" href="/login">Start scanning →</a></div>
+<div class="stage" aria-label="A booklet turning into a mark sheet"><div class="paper">ANSWER BOOKLET<br>Roll No: 04<br>Subject: CS101<b>41 / 50</b></div><div class="sheet">MARK REPORT<div><span>Roll No</span><span>04</span></div><div><span>Subject</span><span>CS101</span></div><div><span>Total</span><span>41 ✓</span></div></div></div></section>
+<section class="grid"><div><b>Point and capture</b>Use your camera or upload a whole bundle of photos.</div><div><b>Check, then trust</b>Totals that do not add up are flagged for you.</div><div><b>See weak questions</b>Find where the class lost the most marks.</div>
+<div><b>One-click report card</b>Open any student and print their card.</div><div><b>Hear it in Tamil or English</b>Check marks without looking away from the paper.</div><div><b>Word · PDF · Excel</b>Download with the college logo.</div></section>
+<footer>“Your evening is worth more than data entry.”</footer>
+<script>const q=['AI reads it. You approve it.','Put the red pen down. The typing is done.','நீங்க திருத்துங்க, டைப் பண்றது எங்க வேலை.','Less typing. More teaching.'];let i=0;
+setInterval(()=>{quote.style.opacity=0;setTimeout(()=>{quote.textContent=q[++i%q.length];quote.style.opacity=1},400)},3500)</script>"""
+
+PAGE += r"""<style>.modal{position:fixed;inset:0;z-index:25;background:#12040ad9;display:none;place-content:center;justify-items:center;gap:10px;padding:16px}.modal.on{display:grid}
+#cam video{max-width:90vw;max-height:65vh;border-radius:14px;border:3px solid #ff5c8a}#slip{background:#fff;color:#2b0d1b;border-radius:16px;padding:24px;width:min(420px,90vw);border-top:10px solid #922E50;overflow-wrap:anywhere}
+#qa .row span{width:90px}#qa .weak i{background:#c8173f}#body tr{cursor:pointer}@media print{body>*:not(.modal.on){display:none!important}.modal.on{position:static;background:none}.modal button{display:none}}</style>
+<div class="modal" id="cam"><video autoplay playsinline muted></video><div><button type="button" id="snap">Capture</button><button type="button" id="camx">Close camera</button></div></div>
+<div class="modal" id="rc"><div id="slip"></div><div><button type="button" onclick="print()">Print card</button><button type="button" onclick="rc.classList.remove('on')">Close</button></div></div><script>
+(()=>{const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
+[cam,rc].forEach(m=>document.body.append(m));
+const open=el('button','📸 Live camera scan');open.type='button';files.parentNode.before(open);
+const video=cam.querySelector('video');let stream,n=0;
+const stop=()=>{stream&&stream.getTracks().forEach(t=>t.stop());cam.classList.remove('on')};camx.onclick=stop;
+open.onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1920}}});video.srcObject=stream;cam.classList.add('on')}catch(e){alert('Camera not available. Allow camera access, or upload a photo.')}};
+snap.onclick=()=>{if(!video.videoWidth||files.disabled)return;const c=el('canvas');c.width=video.videoWidth;c.height=video.videoHeight;c.getContext('2d').drawImage(video,0,0);
+c.toBlob(b=>{const dt=new DataTransfer();dt.items.add(new File([b],'camera-'+Date.now()+'.jpg',{type:'image/jpeg'}));files.files=dt.files;stop();files.dispatchEvent(new Event('change'))},'image/jpeg',.92)};
+const timing=el('p');timing.style.fontWeight=700;cards.before(timing);let t0=0,before=0;
+files.addEventListener('change',()=>{t0=performance.now();before=cards.children.length});
+new MutationObserver(()=>{if(t0&&!document.body.classList.contains('busy')){const k=cards.children.length-before;if(k>0)timing.textContent='⏱ '+k+' sheet(s) read in '+((performance.now()-t0)/1000).toFixed(1)+' seconds';t0=0}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+const panel=el('div');panel.className='panel';panel.innerHTML='<h3>📈 Question-wise analysis</h3><small>Average, compared with the best mark seen for that question. Red is the weakest.</small><div id="qa"></div>';dash.append(panel);
+function analyse(){const Q={};for(const r of data())for(const p of r.marks.split(',')){const j=p.lastIndexOf(':');if(j<0)continue;const m=Number(p.slice(j+1));if(!isNaN(m))(Q[p.slice(0,j).trim()]??=[]).push(m)}
+const list=Object.entries(Q).map(([k,a])=>{const avg=a.reduce((x,y)=>x+y,0)/a.length,top=Math.max(...a);return [k,avg,top?avg/top:0]});const low=Math.min(...list.map(x=>x[2]));
+qa.replaceChildren(...list.map(([k,avg,f])=>{const d=el('div');d.className='row'+(f===low&&f<1?' weak':'');d.append(el('span','Q '+k));const bar=el('i');bar.style.width=f*60+'%';d.append(bar,document.createTextNode(avg.toFixed(1)));return d}))}
+function voices(){for(const c of cards.children){if(c.dataset.ta)continue;c.dataset.ta=1;const b=el('button','🔊 தமிழ்');b.type='button';
+b.onclick=()=>{const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ta'));if(!v)return alert('This device has no Tamil voice. Add one in your device speech settings.');
+const u=new SpeechSynthesisUtterance('ரோல் நம்பர் '+c.querySelector('[data-k=roll_number]').value+'. மொத்த மதிப்பெண் '+c.querySelector('[data-k=total_marks]').value);u.voice=v;u.lang=v.lang;speechSynthesis.cancel();speechSynthesis.speak(u)};
+c.querySelector('button').parentNode.append(b)}}
+new MutationObserver(()=>{voices();analyse()}).observe(cards,{childList:true});cards.addEventListener('input',analyse);voices();analyse();
+body.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const r=data().find(r=>r.register_number===tr.cells[0].textContent&&r.roll_number===tr.cells[1].textContent);if(!r)return;
+slip.replaceChildren(el('h2','Student Report Card'),...[['Test',exam.value],['Name',r.student_name],['Register No',r.register_number],['Roll No',r.roll_number],['Subject',r.subject_code+' '+r.subject_name],['Question marks',r.marks],['Total',r.total_marks+(r.max_marks?' / '+r.max_marks:'')]].map(([k,v])=>el('p',k+': '+(v||'-'))));rc.classList.add('on')})})();
+</script>"""
+
+
+# Landing v3
+WELCOME = r"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MarkFlow - Exam marks without retyping</title>
+<link rel="icon" href="/brand/icon.jpg"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;background:#fff;color:#1c1017}.w{max-width:1120px;margin:auto;padding:0 24px}
+.top{background:radial-gradient(900px 500px at 50% 0,#8a1f4d,transparent),#16070f;color:#fff;text-align:center;padding-bottom:1px}
+nav{display:flex;align-items:center;gap:10px;padding:18px 0;font-weight:800;font-size:20px}nav img{width:38px;height:38px;border-radius:10px;object-fit:cover}nav a{margin-left:auto}
+a.b{display:inline-block;background:#fff;color:#16070f;text-decoration:none;font:600 15px 'Plus Jakarta Sans';padding:12px 24px;border-radius:10px;transition:.2s}a.b:hover{transform:translateY(-2px);box-shadow:0 10px 30px #ff5c8a66}
+.tag{display:inline-block;margin-top:46px;border:1px solid #ffffff30;border-radius:30px;padding:6px 14px;font-size:13px;color:#ffc2d4}
+h1{font-size:clamp(38px,6.4vw,74px);line-height:1.08;letter-spacing:-.03em;margin:20px 0;font-weight:800}h1 span{background:linear-gradient(90deg,#ff5c8a,#ffc27a);-webkit-background-clip:text;color:transparent}
+.sub{max-width:580px;margin:0 auto 28px;color:#e4c9d3;font-size:18px;line-height:1.6}
+.app{margin:52px auto -90px;max-width:940px;background:#fff;color:#1c1017;border-radius:16px;overflow:hidden;text-align:left;box-shadow:0 40px 90px #0009,0 0 0 8px #ffffff14;position:relative}
+.bar{background:#f3eef1;padding:11px 14px;display:flex;gap:7px}.bar i{width:11px;height:11px;border-radius:50%;background:#d8cbd2}
+.in{display:grid;grid-template-columns:170px 1fr}.side{background:#42152A;color:#e7a6b8;padding:16px;font-size:13px;line-height:2.6}.side b{color:#fff}.main{padding:18px;min-width:0}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.k div{border:1px solid #eee3e8;border-radius:10px;padding:10px;font-size:12px;color:#7a6570}.k b{display:block;font-size:24px;color:#1c1017}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}td,th{padding:9px;border-bottom:1px solid #f0e8ec;text-align:left}.ok{color:#11794a;font-weight:600}.no{color:#b26a00;font-weight:600}
+h2{font-size:32px;letter-spacing:-.02em;text-align:center;margin:0 0 30px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g div{border:1px solid #eee3e8;border-radius:16px;padding:24px;line-height:1.6;color:#6b5560;transition:.2s}
+.g div:hover{border-color:#c8174f;box-shadow:0 14px 34px #42152a18;transform:translateY(-4px)}.g b{display:block;color:#1c1017;font-size:17px;margin:10px 0 4px}.g em{font-style:normal;font-size:26px}
+.end{margin:80px auto 30px;background:#16070f;color:#fff;border-radius:22px;padding:50px 24px;text-align:center}.end h2{margin-bottom:22px}
+@media(max-width:760px){.in{grid-template-columns:1fr}.side{display:none}.g{grid-template-columns:1fr}.main{overflow-x:auto}}</style>
+<div class="top"><div class="w"><nav><img src="/brand/icon.jpg" alt="">MarkFlow<a class="b" href="/login">Staff login</a></nav>
+<span class="tag">Built for answer booklet mark entry</span><h1>Correct once.<br><span>Never type twice.</span></h1>
+<p class="sub">Photograph the booklet front page. AI fills in the marks, you check them, and your report is ready in Word, PDF or Excel.</p><a class="b" href="/login">Start scanning →</a>
+<div class="app" aria-label="Sample preview of the dashboard"><div class="bar"><i></i><i></i><i></i></div><div class="in"><div class="side"><b>MarkFlow</b><br>Dashboard<br>Scan booklets<br>Records</div>
+<div class="main"><small>Sample preview</small><div class="k"><div>Sheets<b>3</b></div><div>Average<b>36.0</b></div><div>To check<b>1</b></div></div>
+<table><tr><th>Roll No<th>Subject<th>Total<th>Status</tr><tr><td>01<td>CS101<td>41<td class="ok">✓ Total matches</tr><tr><td>02<td>CS101<td>38<td class="ok">✓ Total matches</tr><tr><td>03<td>CS101<td>29<td class="no">! Check the paper</tr></table></div></div></div></div></div>
+<section class="w" style="padding-top:170px"><h2>Everything after the red pen</h2><div class="g">
+<div><em>📸</em><b>Camera or bulk upload</b>Capture one booklet or select a whole bundle.</div><div><em>✅</em><b>Totals checked</b>Marks that do not add up are flagged.</div><div><em>📈</em><b>Weak questions</b>See where the class lost marks.</div>
+<div><em>🪪</em><b>Student report card</b>Open a record and print it.</div><div><em>🔊</em><b>Read aloud</b>English, or Tamil where your device has the voice.</div><div><em>📄</em><b>Three formats</b>Word, PDF and Excel with the college logo.</div></div>
+<div class="end"><h2>Less typing. More teaching.</h2><a class="b" href="/login">Open MarkFlow</a></div></section>"""
+
+
+# Three steps hero
+_a = WELCOME.index('<div class="app"')
+_b = WELCOME.index('</div></div>\n<section', _a)
+WELCOME = WELCOME[:_a] + """<div class="steps"><div><b>01</b><h3>Capture</h3><p>Use the camera or choose many photos.</p></div>
+<div><b>02</b><h3>Check</h3><p>See the marks AI read and correct them.</p></div>
+<div><b>03</b><h3>Download</h3><p>Take the report as Word, PDF or Excel.</p></div></div>""" + WELCOME[_b:]
+WELCOME = WELCOME.replace("Correct once.<br><span>Never type twice.</span>", "From red ink<br><span>to ready report.</span>")
+WELCOME = WELCOME.replace("padding-top:170px", "padding-top:80px")
+WELCOME += """<style>.top{padding-bottom:64px}.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid #ffffff26;text-align:left}
+.steps div{padding:26px 24px 0}.steps div+div{border-left:1px solid #ffffff26}.steps b{font-size:44px;font-weight:800;color:#ff7a93}.steps h3{margin:6px 0;font-size:20px}.steps p{margin:0;color:#d9bcc7;line-height:1.6}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.steps div+div{border-left:0}}</style>"""
+
+
+# Landing quotes
+WELCOME = WELCOME.replace('<p class="sub">', '<p class="say">Your red pen has done its job. Leave the typing to us.</p><p class="sub">', 1)
+WELCOME = WELCOME.replace("Less typing. More teaching.", "Go grab a tea. We'll handle the typing. ☕", 1)
+WELCOME += "<style>.say{font-size:clamp(19px,2.4vw,24px);font-weight:600;color:#fff;margin:0 auto 14px}</style>"
+
+
+# Elsa landing: one screen with a talking pen character
+WELCOME = r"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MarkFlow - meet Elsa</title>
+<link rel="icon" href="/brand/icon.jpg"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#fff;background:radial-gradient(700px 600px at 75% 45%,#a3255a,transparent 70%),#16070f;overflow-x:hidden}
+nav{display:flex;align-items:center;gap:10px;padding:16px 6vw;font-weight:800;font-size:20px}nav img{width:38px;height:38px;border-radius:10px;object-fit:cover}nav a{margin-left:auto}
+.b{display:inline-block;background:#fff;color:#16070f;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:40px;transition:.2s}.b:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff5c8a88}
+main{flex:1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;padding:0 6vw}
+h1{font-size:clamp(34px,min(5.4vw,9vh),76px);line-height:1.08;letter-spacing:-.03em;margin:0 0 2vh}h1 span{background:linear-gradient(90deg,#ff5c8a,#ffc27a);-webkit-background-clip:text;color:transparent}
+.p{font-size:clamp(15px,2.4vh,20px);color:#ecd0da;max-width:520px;margin:0 0 3vh;line-height:1.6}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:3vh}.chips i{font-style:normal;font-size:13px;border:1px solid #ffffff30;border-radius:30px;padding:7px 13px}
+.stage{position:relative;height:min(72vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.say{background:#fff;color:#16070f;font-weight:800;padding:14px 20px;border-radius:22px;position:relative;max-width:300px;text-align:center;min-height:52px;animation:pop .4s}
+.say:after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:#fff}
+svg{height:78%;max-width:100%;cursor:pointer;overflow:visible}.bob{animation:bob 2.4s ease-in-out infinite alternate}.arm{transform-origin:158px 282px;animation:wave .6s ease-in-out infinite alternate}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}.jump{animation:jump .7s}.sh{animation:sh 2.4s ease-in-out infinite alternate;transform-origin:200px 462px}
+.fly{position:absolute;width:52px;height:66px;border-radius:7px;background:#fff repeating-linear-gradient(transparent 0 11px,#e7a6b8 11px 14px);opacity:0;animation:fly 4.5s infinite}
+@keyframes bob{to{transform:translateY(-14px)}}@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes jump{30%{transform:translateY(-60px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}@keyframes sh{to{transform:scale(.8)}}@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) rotate(-20deg)}25%{opacity:.9}80%{opacity:0;transform:translate(var(--x),var(--y)) rotate(40deg) scale(.3)}100%{opacity:0}}
+footer{text-align:center;padding:12px;color:#c9a3b2;font-size:14px}
+@media(max-width:800px){main{grid-template-columns:1fr;text-align:center}.chips{justify-content:center}.p{margin-inline:auto}.stage{height:46vh;order:-1}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important}}</style>
+<nav><img src="/brand/icon.jpg" alt="">MarkFlow<a class="b" href="/login">Staff login</a></nav>
+<main><div><h1>From red ink<br><span>to ready report.</span></h1><p class="p">Your red pen has done its job. Leave the typing to us.</p><a class="b" href="/login">Start scanning →</a>
+<div class="chips"><i>📸 Camera and bulk upload</i><i>✅ You check every mark</i><i>📄 Word · PDF · Excel</i></div></div>
+<div class="stage"><span class="fly" style="left:0;top:20%;--x:180px;--y:120px"></span><span class="fly" style="right:0;top:12%;--x:-180px;--y:170px;animation-delay:1.5s"></span><span class="fly" style="left:6%;bottom:16%;--x:170px;--y:-90px;animation-delay:3s"></span>
+<div class="say" id="say" aria-live="polite">Hi! I'm Elsa 👋</div>
+<svg id="elsa" viewBox="0 0 400 480" role="img" aria-label="Elsa, a small girl waving hello and holding a red pen">
+<ellipse class="sh" cx="200" cy="462" rx="90" ry="12" fill="#0007"/><g class="bob"><g id="body">
+<g fill="#24121a"><circle cx="92" cy="186" r="38"/><circle cx="308" cy="186" r="38"/><circle cx="80" cy="228" r="23"/><circle cx="320" cy="228" r="23"/></g>
+<path d="M172 380v62M228 380v62" stroke="#d99a73" stroke-width="20" stroke-linecap="round"/><path d="M172 424v18M228 424v18" stroke="#fff" stroke-width="22"/>
+<path d="M174 450h-24M226 450h24" stroke="#ff5c8a" stroke-width="22" stroke-linecap="round"/>
+<g class="arm"><path d="M158 282Q105 272 88 212" fill="none" stroke="#d99a73" stroke-width="18" stroke-linecap="round"/><circle cx="87" cy="204" r="16" fill="#d99a73"/></g>
+<path d="M156 262h88l46 130q-90 28-180 0z" fill="#b3245c"/><path d="M114 380q86 27 172 0" fill="none" stroke="#ffc27a" stroke-width="8"/>
+<path d="M172 260l28 28 28-28z" fill="#fff"/><circle cx="200" cy="306" r="5" fill="#ffc27a"/><circle cx="200" cy="330" r="5" fill="#ffc27a"/>
+<path d="M242 282q40 14 46 62" fill="none" stroke="#d99a73" stroke-width="18" stroke-linecap="round"/>
+<path d="M276 372l38-70" stroke="#e0204f" stroke-width="16" stroke-linecap="round"/><path d="M314 302l6-11" stroke="#ffc27a" stroke-width="12"/><circle cx="289" cy="348" r="15" fill="#d99a73"/>
+<ellipse cx="200" cy="170" rx="98" ry="100" fill="#e8ad85"/>
+<path d="M102 178C88 30 312 30 298 178Q280 112 238 98Q200 150 112 140z" fill="#24121a"/>
+<g fill="#ff5c8a"><path d="M114 128l-30-20v40zM114 128l30-20v40zM286 128l-30-20v40zM286 128l30-20v40z"/><circle cx="114" cy="128" r="10"/><circle cx="286" cy="128" r="10"/></g>
+<g class="eye"><circle cx="164" cy="184" r="23" fill="#fff"/><circle class="dot" cx="164" cy="186" r="13" fill="#2b1420"/></g><g class="eye"><circle cx="236" cy="184" r="23" fill="#fff"/><circle class="dot" cx="236" cy="186" r="13" fill="#2b1420"/></g>
+<path d="M174 228q26 30 52 0z" fill="#8a1f3d"/><circle cx="138" cy="220" r="13" fill="#ff8fab" opacity=".7"/><circle cx="262" cy="220" r="13" fill="#ff8fab" opacity=".7"/></g></g></svg></div></main>
+<footer>Go grab a tea. We'll handle the typing. ☕</footer>
+<script>(()=>{window.speechSynthesis&&speechSynthesis.getVoices();window.speechSynthesis&&speechSynthesis.getVoices();const lines=["Hi! I'm Elsa 👋",'Red pen done? Now relax.','Show me the booklet front page.','I read it. You check it.','Tap me. I love that!'];let i=0,t;
+const talk=x=>{say.textContent=x;say.style.animation='none';say.offsetWidth;say.style.animation=''};const loop=()=>t=setInterval(()=>talk(lines[++i%lines.length]),3200);loop();
+addEventListener('pointermove',e=>{for(const d of document.querySelectorAll('.dot')){const r=d.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top,e.clientX-r.left);d.style.transform='translate('+Math.cos(a)*9+'px,'+Math.sin(a)*9+'px)'}});
+elsa.onclick=()=>{const g=document.getElementById('body');g.classList.remove('jump');g.getBoundingClientRect();g.classList.add('jump');talk('Hello, teacher! 🎉');clearInterval(t);loop();
+if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Hello! I am Elsa. Leave the typing to us.");u.voice=speechSynthesis.getVoices().find(v=>/zira|heera|neerja|female|samantha|jenny|aria/i.test(v.name))||null;u.pitch=1.6;speechSynthesis.speak(u)}}})();</script>"""
 
 
 if __name__ == "__main__":
