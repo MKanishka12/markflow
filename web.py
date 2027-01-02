@@ -155,25 +155,6 @@ REGISTER = LOGIN.replace("Staff login", "Create staff account").replace("<button
     '<input name="again" type="password" placeholder="Type password again" required>'
     '<input name="name" placeholder="Your name (shown on dashboard)" required>'
     '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
-    '<input name="code" type="password" placeholder="College code" required>'
     '<button>Register</button><p><a href="/login">Already registered? Login</a></p></form>')
 REGISTER = REGISTER.replace('placeholder="Username or email"', 'placeholder="Username"')
 LOGIN = LOGIN.replace("<button>Login</button></form>",
@@ -375,58 +356,6 @@ def register():
         f = request.form
         user, name, email = f["user"].strip().lower(), f["name"].strip(), f["email"].strip().lower()
         if not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
-            error = "Wrong college code."
-        elif not hmac.compare_digest(f["code"].encode(), CODE.encode()):
             error = "Wrong college code."
         elif not name or len(user) < 3 or "@" in user or "@" not in email:
             error = "Enter name, a username of 3+ letters (no @) and a correct email."
@@ -768,7 +697,7 @@ footer{text-align:center;padding:12px;color:#c9a3b2;font-size:14px}
 <g class="eye"><circle cx="164" cy="184" r="23" fill="#fff"/><circle class="dot" cx="164" cy="186" r="13" fill="#2b1420"/></g><g class="eye"><circle cx="236" cy="184" r="23" fill="#fff"/><circle class="dot" cx="236" cy="186" r="13" fill="#2b1420"/></g>
 <path d="M174 228q26 30 52 0z" fill="#8a1f3d"/><circle cx="138" cy="220" r="13" fill="#ff8fab" opacity=".7"/><circle cx="262" cy="220" r="13" fill="#ff8fab" opacity=".7"/></g></g></svg></div></main>
 <footer>Go grab a tea. We'll handle the typing. ☕</footer>
-<script>(()=>{window.speechSynthesis&&speechSynthesis.getVoices();window.speechSynthesis&&speechSynthesis.getVoices();const lines=["Hi! I'm Elsa 👋",'Red pen done? Now relax.','Show me the booklet front page.','I read it. You check it.','Tap me. I love that!'];let i=0,t;
+<script>(()=>{window.speechSynthesis&&speechSynthesis.getVoices();const lines=["Hi! I'm Elsa 👋",'Red pen done? Now relax.','Show me the booklet front page.','I read it. You check it.','Tap me. I love that!'];let i=0,t;
 const talk=x=>{say.textContent=x;say.style.animation='none';say.offsetWidth;say.style.animation=''};const loop=()=>t=setInterval(()=>talk(lines[++i%lines.length]),3200);loop();
 addEventListener('pointermove',e=>{for(const d of document.querySelectorAll('.dot')){const r=d.getBoundingClientRect(),a=Math.atan2(e.clientY-r.top,e.clientX-r.left);d.style.transform='translate('+Math.cos(a)*9+'px,'+Math.sin(a)*9+'px)'}});
 elsa.onclick=()=>{const g=document.getElementById('body');g.classList.remove('jump');g.getBoundingClientRect();g.classList.add('jump');talk('Hello, teacher! 🎉');clearInterval(t);loop();
